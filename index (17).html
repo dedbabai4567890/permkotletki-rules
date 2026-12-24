@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Анкета и тест на знание правил команды</title>
+  <style>
+    :root {
+      --bg-cream: #F8F4E8;
+      --card-paper: #FCF9F2;
+      --ink-dark: #2B211D;
+      --ink-brown: #66534A;
+      --red-deep: #7A2320;
+      --red-bright: #A83A36;
+      --pine-green: #4C5D43;
+      --gold-warm: #D4B483;
+      --border-tan: #E4DBC9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Trebuchet MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--ink-dark);
+      min-height: 100vh;
+      padding: 28px 14px 60px;
+      position: relative;
+      overflow-x: hidden;
+      background-color: #F7F3E6;
+      background-image: repeating-linear-gradient(
+        90deg,
+        #F7F3E6 0px,
+        #F7F3E6 18px,
+        #53664A 18px,
+        #53664A 30px,
+        #F7F3E6 30px,
+        #F7F3E6 48px,
+        #B54844 48px,
+        #B54844 60px
+      );
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(252, 249, 242, 0.32) 0%, rgba(247, 243, 230, 0.22) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    .container {
+      max-width: 740px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .star-decor {
+      position: absolute;
+      width: 82px;
+      height: 82px;
+      pointer-events: none;
+      z-index: 3;
+      filter: drop-shadow(0 4px 8px rgba(76, 56, 48, 0.16));
+    }
+
+    .star-top-left {
+      top: -18px;
+      left: -24px;
+      transform: rotate(-12deg);
+    }
+
+    .star-top-right {
+      top: 12px;
+      right: -26px;
+      transform: rotate(16deg);
+    }
+
+    .star-mid-left {
+      top: 42%;
+      left: -34px;
+      transform: rotate(22deg);
+      width: 68px;
+      height: 68px;
+    }
+
+    .star-bottom-right {
+      bottom: 65px;
+      right: -24px;
+      transform: rotate(-18deg);
+    }
+
+    .form-card {
+      background: var(--card-paper);
+      border: 1px solid var(--border-tan);
+      border-radius: 14px;
+      padding: 24px 28px;
+      box-shadow: 0 8px 24px rgba(76, 56, 48, 0.12);
+      position: relative;
+    }
+
+    .header-card {
+      border-top: 10px solid var(--red-bright);
+      padding-top: 26px;
+    }
+
+    .header-grid {
+      display: grid;
+      grid-template-columns: 1fr 165px;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .badge-season {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--pine-green);
+      color: #FCF9F2;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 32px;
+      line-height: 1.15;
+      color: var(--red-deep);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--ink-brown);
+    }
+
+    .warning-note {
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: rgba(168, 58, 54, 0.08);
+      border-left: 4px solid var(--red-bright);
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--red-deep);
+    }
+
+    .postage-stamp {
+      background: #EFE7D6;
+      padding: 10px;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(76, 56, 48, 0.18);
+      transform: rotate(2.5deg);
+      border: 1px solid #D9CEB8;
+      background-image: radial-gradient(circle at 0 50%, transparent 4px, #EFE7D6 4.5px);
+      background-size: 100% 14px;
+    }
+
+    .stamp-inner {
+      border: 2px solid var(--red-bright);
+      padding: 6px;
+      background: #FCF9F2;
+      text-align: center;
+    }
+
+    .stamp-header {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--red-deep);
+      border-bottom: 1px solid var(--gold-warm);
+      padding-bottom: 3px;
+      margin-bottom: 5px;
+    }
+
+    .stamp-photo {
+      width: 100%;
+      height: 112px;
+      border-radius: 50% / 44%;
+      overflow: hidden;
+      border: 2px solid var(--gold-warm);
+      background: #E8D5C4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .stamp-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      display: block;
+    }
+
+    .stamp-footer {
+      display: flex;
+      justify-content: space-between;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--pine-green);
+      margin-top: 4px;
+      padding: 0 2px;
+    }
+
+    .rules-toggle-btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--pine-green);
+      color: #FCF9F2;
+      border: none;
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .rules-toggle-btn:hover {
+      background: #5C7052;
+    }
+
+    .rules-content {
+      margin-top: 14px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 10px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink-dark);
+      border-top: 1px dashed var(--border-tan);
+      padding-top: 14px;
+    }
+
+    .rules-content h3 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 19px;
+      color: var(--red-bright);
+      margin: 14px 0 6px;
+    }
+
+    .rules-content h3:first-child {
+      margin-top: 0;
+    }
+
+    .rules-content p {
+      margin-bottom: 8px;
+    }
+
+    .rules-content::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .rules-content::-webkit-scrollbar-thumb {
+      background: var(--red-bright);
+      border-radius: 3px;
+    }
+
+    .tg-card {
+      border-left: 6px solid var(--pine-green);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      margin-bottom: 6px;
+    }
+
+    .req-star {
+      color: var(--red-bright);
+      margin-left: 3px;
+    }
+
+    .field-hint {
+      font-size: 13px;
+      color: var(--ink-brown);
+      margin-bottom: 12px;
+    }
+
+    .tg-input {
+      width: 100%;
+      max-width: 340px;
+      padding: 11px 14px;
+      font-size: 15px;
+      font-family: inherit;
+      font-weight: 700;
+      color: var(--ink-dark);
+      background: #FFFFFF;
+      border: 2px solid var(--border-tan);
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .tg-input:focus {
+      border-color: var(--red-bright);
+      box-shadow: 0 0 0 3px rgba(168, 58, 54, 0.14);
+    }
+
+    .question-card {
+      transition: transform 0.15s ease, border-color 0.2s ease;
+      border-left: 6px solid var(--red-bright);
+    }
+
+    .question-card.unanswered {
+      border-color: #D93025;
+      background: #FFF6F5;
+    }
+
+    .q-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .q-num {
+      background: var(--red-bright);
+      color: #FFF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .q-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink-dark);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      background: #FFFFFF;
+      border: 1.5px solid #EAE1D0;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      user-select: none;
+    }
+
+    .option-item:hover {
+      border-color: var(--red-bright);
+      background: #FDFBF7;
+    }
+
+    .option-item input[type="radio"] {
+      display: none;
+    }
+
+    .candy-radio {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #B8AA96;
+      flex-shrink: 0;
+      position: relative;
+      background: #FFF;
+      transition: all 0.15s ease;
+    }
+
+    .option-item input[type="radio"]:checked + .candy-radio {
+      border-color: var(--red-bright);
+      background: repeating-linear-gradient(
+        -45deg,
+        #A83A36,
+        #A83A36 4px,
+        #FFFFFF 4px,
+        #FFFFFF 8px
+      );
+      box-shadow: 0 0 0 2px rgba(168, 58, 54, 0.2);
+    }
+
+    .option-item input[type="radio"]:checked ~ .option-text {
+      font-weight: 700;
+      color: var(--red-deep);
+    }
+
+    .option-text {
+      font-size: 14.5px;
+      line-height: 1.38;
+      color: var(--ink-dark);
+    }
+
+    .submit-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .submit-btn {
+      background: linear-gradient(180deg, #B84440 0%, #8C2B28 100%);
+      color: #FCF9F2;
+      border: 2px solid #6E201D;
+      padding: 14px 32px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(122, 35, 32, 0.24);
+      transition: transform 0.12s, filter 0.15s;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .progress-pill {
+      background: var(--card-paper);
+      border: 1px solid var(--border-tan);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-brown);
+    }
+
+    .result-banner {
+      display: none;
+      margin-top: 10px;
+      padding: 22px 24px;
+      border-radius: 12px;
+      background: var(--card-paper);
+      border: 2px solid var(--pine-green);
+      box-shadow: 0 8px 22px rgba(76, 56, 48, 0.16);
+      text-align: center;
+    }
+
+    .result-banner.bad {
+      border-color: var(--red-bright);
+      background: #FFF6F5;
+    }
+
+    .result-banner h2 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 26px;
+      margin-bottom: 8px;
+      color: var(--red-deep);
+    }
+
+    .result-banner p {
+      font-size: 15px;
+      color: var(--ink-dark);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 600px) {
+      .header-grid {
+        grid-template-columns: 1fr;
+      }
+      .postage-stamp {
+        width: 160px;
+        margin: 4px auto 0;
+      }
+      .form-card {
+        padding: 20px 18px;
+      }
+      .star-decor {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="paper-grain"></div>
+
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <pattern id="tartan1" width="24" height="24" patternUnits="userSpaceOnUse">
+        <rect width="24" height="24" fill="#B54844" />
+        <rect x="0" y="0" width="12" height="24" fill="#F8F4E8" fill-opacity="0.78" />
+        <rect x="0" y="0" width="24" height="12" fill="#F8F4E8" fill-opacity="0.62" />
+        <line x1="6" y1="0" x2="6" y2="24" stroke="#7A2320" stroke-width="1.5" />
+        <line x1="0" y1="6" x2="24" y2="6" stroke="#7A2320" stroke-width="1.5" />
+      </pattern>
+      <pattern id="tartan2" width="20" height="20" patternUnits="userSpaceOnUse">
+        <rect width="20" height="20" fill="#8C3330" />
+        <rect x="4" y="0" width="4" height="20" fill="#53664A" fill-opacity="0.75" />
+        <rect x="0" y="4" width="20" height="4" fill="#53664A" fill-opacity="0.75" />
+        <line x1="14" y1="0" x2="14" y2="20" stroke="#F8F4E8" stroke-width="1.2" />
+        <line x1="0" y1="14" x2="20" y2="14" stroke="#F8F4E8" stroke-width="1.2" />
+      </pattern>
+    </defs>
+  </svg>
+
+  <main class="container">
+    <svg class="star-decor star-top-left" viewBox="0 0 100 100">
+      <polygon points="50,2 60,26 84,16 74,40 98,50 74,60 84,84 60,74 50,98 40,74 16,84 26,60 2,50 26,40 16,16 40,26" fill="url(#tartan1)" />
+    </svg>
+    <svg class="star-decor star-top-right" viewBox="0 0 100 100">
+      <polygon points="50,2 60,26 84,16 74,40 98,50 74,60 84,84 60,74 50,98 40,74 16,84 26,60 2,50 26,40 16,16 40,26" fill="url(#tartan2)" />
+    </svg>
+    <svg class="star-decor star-mid-left" viewBox="0 0 100 100">
+      <polygon points="50,2 60,26 84,16 74,40 98,50 74,60 84,84 60,74 50,98 40,74 16,84 26,60 2,50 26,40 16,16 40,26" fill="url(#tartan2)" />
+    </svg>
+    <svg class="star-decor star-bottom-right" viewBox="0 0 100 100">
+      <polygon points="50,2 60,26 84,16 74,40 98,50 74,60 84,84 60,74 50,98 40,74 16,84 26,60 2,50 26,40 16,16 40,26" fill="url(#tartan1)" />
+    </svg>
+
+    <section class="form-card header-card">
+      <div class="header-grid">
+        <div>
+          <span class="badge-season">❄ Вступительный регламент команды</span>
+          <h1>Проверка на знание правил</h1>
+          <p class="subtitle">
+            Вступая в чат, вы принимаете все правила ниже. Перед подачей заявки внимательно прочитайте устав и ответьте на 14 контрольных вопросов.
+          </p>
+          <div class="warning-note">
+            Незнание правил не освобождает от моментального кика.
+          </div>
+        </div>
+
+        <div class="postage-stamp" title="Rudie">
+          <div class="stamp-inner">
+            <div class="stamp-header">WINTER RUN</div>
+            <div class="stamp-photo">
+              <img src="data:image/jpeg;base64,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" alt="Rudie" />
+            </div>
+            <div class="stamp-footer">
+              <span>TEAM</span>
+              <span>25¢</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-card">
+      <button type="button" class="rules-toggle-btn" id="toggleRulesBtn">
+        <span>📜 Открыть / скрыть полный текст правил</span>
+        <span id="rulesArrow">▼</span>
+      </button>
+      <div class="rules-content" id="rulesBox">
+        <h3>1. Скилл и понимание игры</h3>
+        <p>Никаких туристов и «я пофаниться». Вы должны знать механики всех твистедов (включая мейнов, граберов, леталов и экспериментальные версии), тайминги, слепые зоны и планировку карт. Билды строго по указу хоста. Никаких «я экспериментирую» на серьезный ран. Тринкеты ставятся строго под вашу роль.</p>
+        <p><strong>Дистрактор (Пеббл / Губ / Луи и др.):</strong> держит аггро стабильно, не водит твистедов через машины тиммейтов, не умирает на ранних этажах. Пинг желательно не больше 90 мс.</p>
+        <p><strong>Экстракторы:</strong> не лезут под ноги дистрактору, не срывают аггро, не фейлят скиллчеки на Дайле, не вскрывают машины вплотную к месту кайтинга без разрешения диса. Проверяйте, чтобы ваши пинг и рекв были максимум в желтой зоне.</p>
+        <p><strong>Саппорты / Хилеры (Спраут / Космо / Джинджер и др.):</strong> следят за ХП тимы и стаминой, не тратят хил впустую, своевременно отдают баффы (Шелли, Астро и др.) по приоритету. Пинг желательно не больше 110 мс.</p>
+        <p><strong>Этажи и замены:</strong> на блэкаутах держимся ближе к стенкам (особенно экстракторы) или проверенным точкам, не разбегаемся по углам. При сложных связках твистедов играем максимально скооперированно, без жадности на машинах. Если вы записались на ран, но не можете прийти и не сообщили заранее администрации: 1 раз — выговор, 2 и более — варн на неделю.</p>
+
+        <h3>2. Лут, хилки и тейпы</h3>
+        <p>Бандажи и аптечки (Медкиты) — ТОЛЬКО дистрактору и хилерам. Экстракторы берут хил строго с разрешения или при 1 ХП, и если у остальных фулл. Спылесосил аптечку при 2–3 ХП без спроса — варн сразу после рана.</p>
+        <p>Тейпы (кассеты) отдаем Спрауту / Джинджер. Остальные могут начать брать тейпы только с их разрешения. Расходники используем с разрешения диса/хиллера. Не тратим гудок просто так, если рядом нет дистрактора или если это собьет ему аггро. На Денди-ранах не покупаем ничего, если того попросит хост.</p>
+
+        <h3>3. Связь и координация в ране</h3>
+        <p>Войс (ГС) обязателен на серьезные раны. Не можете говорить — сидите в наушниках и слушаете. Звуковой панелью не спамим. Никакого ора, паники, пустой болтовни на тяжелых комбо, музыки и посторонних шумов — только четкая инфа. На паник-моде агротейпят ТОЛЬКО хиллеры, мешаете им — выговор / кик.</p>
+
+        <h3>4. Дисциплина в чате и флуд</h3>
+        <p>Чат — для сборов и дела. Спам (2 и более одинаковых сообщения) — варн на неделю. Спам ГС (3 и более) — устное предупреждение, затем варн на неделю. Бессмысленные теги (@all, @everyone, @here) не по делу — мут на первый раз + выговор, дальше варн. Никакого попрошайничества и рекламы. Срачи и переход на личности — варн обоим участникам. 18+ / NSFW / шокирующий контент и политика — моментальный перманентный варн без предупреждений, на второй раз бан.</p>
+
+        <h3>5. График, активность и ответственность</h3>
+        <p>Сбор в 19:00 — значит в 18:55 вы уже в лобби с готовым билдом. Опоздание без предупреждения минимум за час — замена и выговор. Если у вас стабильно пинг 500+ или вылетает каждые 10 минут — сначала чините связь. Играете с телефона — сидите у зарядки. Лив с рана без реального форс-мажора (вырубили свет/инет; выход с 20-го этажа со словами «мне скучно» / «пошел кушать») — перманентный бан в команде. Никаких левых пати во время сборов без предупреждения хоста.</p>
+
+        <h3>6. Система наказаний в ранах</h3>
+        <p>1–3 косяка — устное предупреждение. 3–6 косяков — испытательный срок на неделю. 7 косяк или критическое нарушение (лив с катки, воровство хила, срач, спам тегами, выход из тимы без предупреждения) — моментальный кик без права возврата.</p>
+
+        <h3>7. Апелляции и работа с администрацией</h3>
+        <p>Любое предупреждение можно оспорить в ЛС у администратора, который его выдал. При предвзятости можно запросить независимый пересмотр у другого представителя стаффа. Спорные и серьезные кейсы (перманентный кик и т.д.) передаются старшей администрации или напрямую совладельцу / владельцу. Жалобы на превышение полномочий, блат или неадекватное поведение админов подаются напрямую владельцу или совладельцу.</p>
+      </div>
+    </section>
+
+    <form id="quizForm" novalidate>
+      <section class="form-card tg-card" style="margin-bottom: 18px;">
+        <label class="field-label" for="tgUsername">
+          Ваш Telegram @username <span class="req-star">*</span>
+        </label>
+        <p class="field-hint">
+          Укажите актуальный юзернейм, чтобы администрация могла связаться с вами по итогам проверки.
+        </p>
+        <input
+          type="text"
+          id="tgUsername"
+          name="tgUsername"
+          class="tg-input"
+          placeholder="@username"
+          required
+        />
+      </section>
+
+      <div id="questionsContainer" style="display: flex; flex-direction: column; gap: 18px;"></div>
+
+      <div class="submit-row" style="margin-top: 20px;">
+        <span class="progress-pill" id="progressText">Отвечено: 0 из 14</span>
+        <button type="submit" class="submit-btn" id="submitBtn">
+          Отправить результаты
+        </button>
+      </div>
+    </form>
+
+    <div class="result-banner" id="resultBanner"></div>
+  </main>
+
+  <script>
+    const FORMSPREE_ENDPOINT = "https://formspree.io/f/xjyrpdka";
+
+    const QUESTIONS = [
+      {
+        id: "q1",
+        section: "1. Скилл и роли",
+        question: "Какой желательный лимит пинга установлен для Дистрактора (Пеббл / Губ / Луи) и для Саппорта / Хилера?",
+        options: [
+          "До 90 мс для дистрактора и до 110 мс для саппорта / хилера",
+          "До 120 мс для дистрактора и до 150 мс для саппорта / хилера",
+          "Главное, чтобы пинг не превышал 300 мс у обеих ролей",
+          "Для дистрактора лимита нет, для хилера — строго до 60 мс"
+        ],
+        correct: 0
+      },
+      {
+        id: "q2",
+        section: "1. Скилл и роли",
+        question: "Что категорически запрещено делать Экстракторам во время рана?",
+        options: [
+          "Использовать тринкеты на скорость извлечения",
+          "Вскрывать машины вплотную к месту кайтинга без разрешения диса, лезть ему под ноги и срывать аггро",
+          "Держаться ближе к стенкам во время блэкаута",
+          "Отдавать информацию о последней машине у лифта"
+        ],
+        correct: 1
+      },
+      {
+        id: "q3",
+        section: "1. Скилл и замены",
+        question: "Как нужно действовать на блэкаутах и что грозит за 2 неявки на ран без предупреждения администрации?",
+        options: [
+          "Разбежаться по углам карты; за 2 неявки — устное предупреждение",
+          "Держаться ближе к стенкам или проверенным точкам; за 2 и более неявки — варн на неделю",
+          "Встать всем вместе в центре карты; за 2 неявки — штраф 500 лент",
+          "Ждать у лифта до конца этажа; за 2 неявки — моментальный перманентный бан"
+        ],
+        correct: 1
+      },
+      {
+        id: "q4",
+        section: "2. Лут, хилки и тейпы",
+        question: "В каком случае Экстрактор имеет право забрать аптечку (медкит) или бандаж?",
+        options: [
+          "В любой момент, если у него осталось 2 ХП",
+          "Если он первый добежал до комнаты с лутом",
+          "Строго с разрешения ИЛИ при 1 ХП, при условии что у остальных тиммейтов фулл ХП",
+          "Никогда, экстракторам вообще запрещено подбирать хил"
+        ],
+        correct: 2
+      },
+      {
+        id: "q5",
+        section: "2. Лут, хилки и тейпы",
+        question: "Кому отдаются тейпы (кассеты) и при каком условии их могут начать собирать остальные игроки?",
+        options: [
+          "Дистрактору; остальные берут после 10-го этажа",
+          "Спрауту / Джинджер; остальные могут брать тейпы только с их разрешения",
+          "Тому, у кого меньше всего кассет в инвентаре",
+          "Хосту рана; остальным брать запрещено до конца игры"
+        ],
+        correct: 1
+      },
+      {
+        id: "q6",
+        section: "2. Расходники и магазин",
+        question: "Как используются расходники (например, гудок) и как команда ведет себя в магазине на Денди-ранах?",
+        options: [
+          "Гудок жмем по откату для проверки; в магазине скупаем всё нужное",
+          "Расходники юзаем с разрешения диса/хиллера (гудок не тратим впустую); на Денди-ранах ничего не покупаем, если попросит хост",
+          "Гудок разрешен только экстракторам; в магазине всегда покупаем только хилки",
+          "Расходники тратим без ограничений, а магазин Денди вообще не открываем"
+        ],
+        correct: 1
+      },
+      {
+        id: "q7",
+        section: "3. Связь и координация",
+        question: "Какие правила действуют для голосового чата (ГС) на серьезных ранах?",
+        options: [
+          "Войс не обязателен, можно сидеть без звука и читать чат",
+          "Войс обязателен (если не можешь говорить — слушаешь в наушниках), без ора, музыки и спама звуковой панелью",
+          "В войсе можно включать музыку на фоне, если у вас включена активация по кнопке",
+          "Говорить разрешено только хосту, остальным микрофон запрещен"
+        ],
+        correct: 1
+      },
+      {
+        id: "q8",
+        section: "3. Паник-мод",
+        question: "Кто имеет право агротейпить во время паник-мода и что будет, если им помешать?",
+        options: [
+          "Только дистрактор; помеха — устное замечание",
+          "Любой игрок с высокой скоростью; помеха не наказывается",
+          "Только хиллеры; за помеху им — выговор или кик",
+          "Только экстракторы; за помеху — варн на неделю"
+        ],
+        correct: 2
+      },
+      {
+        id: "q9",
+        section: "4. Дисциплина в чате",
+        question: "Какое наказание предусмотрено за спам обычными сообщениями (2+ одинаковых) и за бессмысленный тег @everyone / @all ради мема?",
+        options: [
+          "За оба нарушения сразу перманентный бан",
+          "За спам соо — варн на неделю; за бессмысленный тег — мут на первый раз + выговор, дальше варн",
+          "Оба нарушения наказываются только устным предупреждением",
+          "За спам соо — кик из тимы, за тег — ничего, если мем смешной"
+        ],
+        correct: 1
+      },
+      {
+        id: "q10",
+        section: "4. Поведение и контент",
+        question: "Что ждет участников за разведение срачей в общем чате, а также за публикацию 18+ / NSFW или политики?",
+        options: [
+          "За срач — варн только зачинщику; за NSFW — мут на 1 час",
+          "За срач — варн обоим участникам (разборки только в ЛС); за 18+/NSFW/политику — моментальный перманентный варн, на второй раз бан",
+          "За срач — бан обоим; за политику — устное предупреждение",
+          "Разбирать ошибки на эмоциях в общем чате разрешено после рана"
+        ],
+        correct: 1
+      },
+      {
+        id: "q11",
+        section: "5. График и ответственность",
+        question: "Если сбор на ран назначен на 19:00, во сколько вы должны быть в лобби и за сколько минимум нужно предупредить об опоздании?",
+        options: [
+          "В 19:00 в лобби; предупредить об опоздании можно за 5 минут",
+          "В 18:55 в лобби с готовым билдом; предупредить об опоздании нужно минимум за час",
+          "В 18:45 в лобби; предупреждать заранее не обязательно",
+          "В 19:05 в лобби; предупредить нужно за 15 минут"
+        ],
+        correct: 1
+      },
+      {
+        id: "q12",
+        section: "5. Ливы и стабильность",
+        question: "Что грозит игроку, который ливнул с 20-го этажа со словами «мне скучно» или «я пошел кушать»?",
+        options: [
+          "Устное предупреждение",
+          "Варн на неделю",
+          "Перманентный бан в команде",
+          "Запрет на участие в ранах на 24 часа"
+        ],
+        correct: 2
+      },
+      {
+        id: "q13",
+        section: "6. Система наказаний",
+        question: "Как работает накопительная система косяков в ранах (1–3, 3–6 и 7-й косяк)?",
+        options: [
+          "1–3: устное предупреждение; 3–6: испытательный срок на неделю; 7-й косяк или критическое нарушение — моментальный кик без права возврата",
+          "1–3: мут на день; 3–6: варн на месяц; 7-й косяк — обнуление статистики",
+          "До 5 косяков наказаний нет, на 6-й выдается выговор, на 10-й — кик",
+          "Любой первый косяк сразу приводит к испытательному сроку на 2 недели"
+        ],
+        correct: 0
+      },
+      {
+        id: "q14",
+        section: "7. Апелляции и стафф",
+        question: "Куда обращаться, если вы столкнулись с предвзятостью админа, и кому подавать жалобу на блат или превышение полномочий со стороны администратора?",
+        options: [
+          "Написать об этом в общий чат команды, чтобы все проголосовали",
+          "При предвзятости — запросить независимый пересмотр у другого представителя стаффа; жалобу на блат/превышение полномочий подавать напрямую владельцу или совладельцу",
+          "Наказания администрации обжалованию не подлежат ни при каких условиях",
+          "Выйти из команды и написать жалобу в техподдержку Roblox"
+        ],
+        correct: 1
+      }
+    ];
+
+    const questionsContainer = document.getElementById("questionsContainer");
+    const progressText = document.getElementById("progressText");
+    const quizForm = document.getElementById("quizForm");
+    const resultBanner = document.getElementById("resultBanner");
+    const submitBtn = document.getElementById("submitBtn");
+
+    const toggleRulesBtn = document.getElementById("toggleRulesBtn");
+    const rulesBox = document.getElementById("rulesBox");
+    const rulesArrow = document.getElementById("rulesArrow");
+
+    toggleRulesBtn.addEventListener("click", () => {
+      const isHidden = rulesBox.style.display === "none";
+      rulesBox.style.display = isHidden ? "block" : "none";
+      rulesArrow.textContent = isHidden ? "▼" : "▶";
+    });
+
+    function renderQuestions() {
+      questionsContainer.innerHTML = "";
+      QUESTIONS.forEach((item, idx) => {
+        const card = document.createElement("section");
+        card.className = "form-card question-card";
+        card.id = `card-${item.id}`;
+
+        const optionsHtml = item.options
+          .map(
+            (opt, optIdx) => `
+              <label class="option-item">
+                <input type="radio" name="${item.id}" value="${optIdx}" />
+                <span class="candy-radio"></span>
+                <span class="option-text">${opt}</span>
+              </label>
+            `
+          )
+          .join("");
+
+        card.innerHTML = `
+          <div class="q-header">
+            <span class="q-num">${idx + 1} / ${QUESTIONS.length}</span>
+            <div class="q-title">${item.question}</div>
+          </div>
+          <div class="options-list">${optionsHtml}</div>
+        `;
+        questionsContainer.appendChild(card);
+      });
+    }
+
+    renderQuestions();
+
+    quizForm.addEventListener("change", (e) => {
+      if (e.target.type === "radio") {
+        const card = e.target.closest(".question-card");
+        if (card) card.classList.remove("unanswered");
+      }
+      const answeredCount = QUESTIONS.filter((q) =>
+        document.querySelector(`input[name="${q.id}"]:checked`)
+      ).length;
+      progressText.textContent = `Отвечено: ${answeredCount} из ${QUESTIONS.length}`;
+    });
+
+    quizForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const tgInput = document.getElementById("tgUsername");
+      let tgUser = tgInput.value.trim();
+
+      if (!tgUser) {
+        tgInput.focus();
+        tgInput.style.borderColor = "#D93025";
+        alert("Пожалуйста, укажи свой Telegram @username в начале теста!");
+        return;
+      }
+      if (!tgUser.startsWith("@")) {
+        tgUser = "@" + tgUser;
+      }
+      tgInput.style.borderColor = "#E4DBC9";
+
+      let firstUnanswered = null;
+      QUESTIONS.forEach((q) => {
+        const checked = document.querySelector(`input[name="${q.id}"]:checked`);
+        const card = document.getElementById(`card-${q.id}`);
+        if (!checked) {
+          card.classList.add("unanswered");
+          if (!firstUnanswered) firstUnanswered = card;
+        } else {
+          card.classList.remove("unanswered");
+        }
+      });
+
+      if (firstUnanswered) {
+        firstUnanswered.scrollIntoView({ behavior: "smooth", block: "center" });
+        alert("Ответь на все 14 вопросов перед отправкой!");
+        return;
+      }
+
+      let score = 0;
+      const detailsReport = [];
+
+      QUESTIONS.forEach((q, i) => {
+        const chosenIdx = Number(
+          document.querySelector(`input[name="${q.id}"]:checked`).value
+        );
+        const isCorrect = chosenIdx === q.correct;
+        if (isCorrect) score++;
+
+        detailsReport.push(
+          `${i + 1}. [${isCorrect ? "ВЕРНО" : "ОШИБКА"}] ${q.question}\n   Выбрано: ${q.options[chosenIdx]}${
+            !isCorrect ? `\n   Правильно: ${q.options[q.correct]}` : ""
+          }`
+        );
+      });
+
+      const isDumb = score < 4;
+      const emailSubject = isDumb
+        ? `⚠️ ПРЕДУПРЕЖДЕНИЕ: ЧЕЛОВЕК ДУРНОЙ (${tgUser} — ${score}/14)`
+        : `✅ Тест правил пройден: ${tgUser} (${score}/14)`;
+
+      const warningHeader = isDumb
+        ? "🚨 ВНИМАНИЕ! ЧЕЛОВЕК ОТВЕТИЛ ВЕРНО МЕНЬШЕ ЧЕМ НА 4 ВОПРОСА (ДУРНОЙ)!\n\n"
+        : "";
+
+      const fullMessage =
+        `${warningHeader}` +
+        `Telegram: ${tgUser}\n` +
+        `Результат: ${score} из ${QUESTIONS.length}\n` +
+        `Статус: ${isDumb ? "Провалено (< 4 верных ответов)" : "Пройдено"}\n\n` +
+        `--- ПОДРОБНЫЙ РАЗБОР ОТВЕТОВ ---\n\n` +
+        detailsReport.join("\n\n");
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Отправка...";
+
+      try {
+        const response = await fetch(FORMSPREE_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            _subject: emailSubject,
+            telegram: tgUser,
+            score: `${score} / ${QUESTIONS.length}`,
+            alert: isDumb ? "⚠️ ПРЕДУПРЕЖДЕНИЕ: человек дурной (< 4 баллов)" : "Норма",
+            report: fullMessage
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error("Ошибка сервера отправки");
+        }
+
+        resultBanner.style.display = "block";
+        if (isDumb) {
+          resultBanner.classList.add("bad");
+          resultBanner.innerHTML = `
+            <h2>Тест завершен (${score} из ${QUESTIONS.length})</h2>
+            <p>Ваши ответы отправлены администрации (${tgUser}).<br>Рекомендуем еще раз внимательно перечитать правила команды.</p>
+          `;
+        } else {
+          resultBanner.classList.remove("bad");
+          resultBanner.innerHTML = `
+            <h2>Ответы приняты! (${score} из ${QUESTIONS.length})</h2>
+            <p>Спасибо, <strong>${tgUser}</strong>! Ваши результаты успешно отправлены администрации на почту.</p>
+          `;
+        }
+        resultBanner.scrollIntoView({ behavior: "smooth", block: "center" });
+      } catch (err) {
+        alert("Не удалось отправить форму. Проверь подключение к интернету или подтверди форму в Formspree.");
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Отправить результаты";
+      }
+    });
+  </script>
+</body>
+</html>
